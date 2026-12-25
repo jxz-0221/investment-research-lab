@@ -1,0 +1,19 @@
+# Only reviewed portfolio files are admitted by default.
+*
+!.gitignore
+!.gitattributes
+!README.md
+!research.py
+!evidence.py
+!index.html
+!tests/
+!tests/test_research.py
+!assets/
+!assets/overview.svg
+!assets/supply-chain.png
+!assets/replay.png
+!cases/
+!cases/01-supply-chain.md
+!cases/02-sector-replay.md
+!report/
+!report/research-brief.pdf

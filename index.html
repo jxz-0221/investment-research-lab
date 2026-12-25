@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>产业链与行业周期研究 · 个人作品集</title>
+<style>
+:root{--ink:#102f34;--muted:#506568;--paper:#f5f5f0;--green:#066f62;--light:#e2f1eb;--line:#d6dfda;--dark:#12393d;--orange:#994618;--ochre:#dc8844;--mono:Consolas,"SFMono-Regular",monospace}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button{border:none;background:none;padding:0}a{text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #b76620;outline-offset:3px}
+[hidden]{display:none!important}.wrap{max-width:1180px;width:91%;margin:0 auto}
+header{background:var(--dark);color:#fff}header .wrap,.brand,.actions,.pill,.row,.tabs,.legend,.switch,.tools{display:flex;align-items:center}
+header .wrap,.row,.tools{justify-content:space-between}header .wrap{min-height:72px;gap:14px}.brand{gap:14px}.brand b{font-size:18px;letter-spacing:.06em;white-space:nowrap}.brand svg{width:36px;height:36px}
+.brand small, .kicker, .eyebrow, .fig{font:600 12px/1.4 var(--mono);letter-spacing:.1em}
+.brand small{color:#b4d4c7;border-left:1px solid #557776;padding-left:16px}.actions{gap:18px}.actions a{display:inline-flex;align-items:center;gap:9px;font-size:13px;border:1px solid #67918b;border-radius:7px;color:white;padding:6px 14px}
+.actions a:hover{background:#23565a}.actions span{font-size:12px;color:#c1ded6}main{padding:26px 0 0}
+.tabs{gap:35px;border-bottom:1px solid #cad4d0;margin-bottom:28px}.tabs button{color:#586a6a;font-weight:600;font-size:16px;position:relative;padding:0 2px 14px}
+.tabs button small{font:600 15px var(--mono);margin-right:10px}.tabs button[aria-selected=true]{color:var(--green)}
+.tabs button[aria-selected=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--green)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;margin-bottom:24px}
+h1,h2,h3,p{margin:0}h1{text-wrap:balance;font-size:clamp(25px,2.6vw,37px);letter-spacing:-.035em;line-height:1.38;font-weight:700;margin:6px 0 11px}p{color:var(--muted)}.intro p{max-width:770px}.kicker{color:var(--green);font-size:12px}
+.scope{display:flex;gap:24px;border-left:1px solid #c5d3ce;padding:3px 0 3px 26px}.scope strong{font-size:32px;font-weight:600;line-height:1.2;letter-spacing:-.055em;display:block;font-family:Arial,sans-serif}.scope small{display:block;font-size:12px;margin-top:5px;color:var(--muted)}.scope sub{font:500 13px/1.6 "Microsoft YaHei",sans-serif;vertical-align:baseline;letter-spacing:0}
+.box{display:grid;grid-template-columns:minmax(0,1.82fr) minmax(290px,1fr);border-radius:15px;border:1px solid #cbd8d1;background:#fff;overflow:hidden;box-shadow:0 5px 18px #153f3e04}
+.plot{padding:25px 30px 23px}.row{gap:10px}.fig{color:#4a6867;font-weight:500}.pill{font-size:12px;font-weight:600;background:#f8eee2;color:#8c491c;letter-spacing:.02em;line-height:1.4;border-radius:5px;padding:4px 9px;white-space:nowrap}
+h2{font-size:20px;letter-spacing:-.02em;line-height:1.45}h3{font-size:16px;line-height:1.55}
+.tools{gap:12px;margin:15px 0}.switch{background:#f0f3f1;border-radius:8px;padding:4px}.switch button{padding:6px 14px;border-radius:6px;font-weight:600;font-size:13px;white-space:nowrap;color:#516463}
+.switch button[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:0 2px 4px #13383817}.switch button:hover:not([aria-pressed=true]){background:#e1e8e5}
+.legend{gap:18px;font-size:12px;color:var(--muted);flex-wrap:wrap}.legend span{display:flex;gap:6px;align-items:center}.legend i{display:inline-block;width:10px;height:10px;background:var(--green);border-radius:2px}
+i.other{background:white;border:2px solid #ad621f;border-radius:50%}.legend .gold{background:#c56824}.legend .grey{height:0;width:14px;border-radius:0;background:none;border-top:2px dashed #637a80}
+.ranking{margin:15px 0 8px;display:grid;gap:5px}
+.company{display:grid;grid-template-columns:88px 1fr 44px;align-items:center;text-align:left;gap:14px;position:relative;width:100%;padding:12px 11px;border-radius:7px;border:1px solid transparent}
+.company[aria-pressed=true]{border-color:#b8d9cc;background:#eef8f3}.company:hover{background:#f1f7f5}
+.company b{font-size:14px;font-weight:600}.company b i{font:13px var(--mono);font-style:normal;color:#597370;padding-right:10px}.track{display:block;height:13px;position:relative;background:#e7eeea;border-radius:2px}
+.track>em{display:block;position:absolute;width:var(--measure);top:0;left:0;bottom:0;background:#488d83;border-radius:2px}
+.company[aria-pressed=true] em{background:#027464}.track>i{display:block;position:absolute;background:white;border:2px solid #ad621f;height:13px;width:13px;border-radius:50%;top:50%;left:var(--mark);transform:translate(-50%,-50%)}
+.company strong{font:600 17px var(--mono);text-align:right}.scale{display:flex;justify-content:space-between;margin:0 64px 0 110px;color:#627370;font:12px var(--mono)}
+.caption{font-size:12.5px;margin-top:14px;color:#506867}.aside{background:#edf4ef;border-left:1px solid var(--line);padding:26px 27px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.eyebrow{color:var(--green);letter-spacing:.05em}.aside h2{font-size:24px;margin:0}.aside p{font-size:14px;line-height:1.75;color:#345555}
+.metric{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid #c9dcd2;border-bottom:1px solid #c9dcd2;padding:12px 0}
+.metric span{font-size:12px;color:#4d6861;display:block}.metric strong{font:600 24px/1.4 var(--mono);letter-spacing:-.04em}.warn{color:var(--orange)}.focus h3{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:15px}.focus h3:before{content:"";width:7px;height:7px;background:var(--ochre);border-radius:50%}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:25px 0 30px}.bottom article{border-top:2px solid #b8cbc5;padding-top:15px}.bottom h3{font-size:16px;margin:0 0 7px}.bottom p{font-size:14px;line-height:1.82}
+.link{font-size:14px;font-weight:600;color:var(--green);display:inline-flex;align-items:center;gap:8px;margin-top:10px}.link:hover,.textbutton:hover{text-decoration:underline}
+footer.wrap{padding:17px 0 30px;border-top:1px solid #cbd8d1;color:#5a716e;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+#timeline{display:block;width:100%;height:auto;margin:12px 0 3px}.choices{display:grid;gap:8px;margin:2px 0}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:#fff;border:1px solid #cadbd2;border-radius:8px;padding:10px 12px;color:var(--ink);font-size:14px}
+.choice[aria-pressed=true]{background:#def2e9;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choice:disabled{cursor:default;color:#607774;background:#edf4ef;border:1px dashed #c1d5cb}
+.choice strong{font:600 16px var(--mono);display:inline-block}.choice span{font-size:13px}.choice:disabled[aria-pressed=true]{color:#044f47;border:1px solid var(--green);background:#e0f1e8}
+.cta{display:block;background:#086e5f;color:white;font-weight:600;padding:10px 16px;border-radius:7px;font-size:14px}
+.cta:hover{background:#085b4d}.cta:disabled{opacity:.56;cursor:default}.textbutton{font-size:13px;text-align:left;font-weight:600;color:var(--green)}
+#result{font-size:14px;line-height:1.75;color:#254b47}.aside .tip{font-size:12.5px;color:var(--muted)}.num{font:600 15px var(--mono)}
+#datebar{position:relative;display:flex;gap:8px;justify-content:space-between;align-items:center;border:1px solid #d6ded8;border-radius:8px;padding:9px 13px;margin:10px 0;font-size:13px;background:#fff}
+#datebar b{color:var(--green);font:600 19px var(--mono)}#datebar .late{color:var(--orange)}
+@media(max-width:1020px){.scope{gap:15px;padding-left:18px}.tools{flex-wrap:wrap}.plot{padding:22px}.aside{padding:22px}.company{grid-template-columns:78px 1fr 35px;gap:8px}.scale{margin-left:94px;margin-right:50px}.brand small{display:none}.intro{gap:20px}}
+@media(max-width:820px){.box{grid-template-columns:1fr}.aside{border-left:none;border-top:1px solid var(--line)}.intro{grid-template-columns:1fr;gap:15px}.scope{border-left:none;padding:0;gap:26px}.scope>div{display:flex;align-items:baseline;gap:5px}.scope strong{font-size:24px}.actions span{display:none}.bottom{gap:19px}.brand b{font-size:16px}.bottom{grid-template-columns:1fr}.actions a{font-size:12px}.aside{gap:10px}}
+@media(max-width:540px){body{font-size:14px}.wrap{width:92%}header .wrap{min-height:60px}.brand{gap:7px}.brand svg{width:28px}.brand b{font-size:15px;letter-spacing:0}.actions a{padding:6px 9px;gap:5px}main{padding-top:17px}.tabs{gap:18px;margin-bottom:20px}.tabs button{padding:3px 0 10px;font-size:14px}.tabs button small{font-size:13px;margin-right:5px}h1{font-size:clamp(20px,5.5vw,24px)}.intro{margin-bottom:18px}.tools h2{font-size:18px}.tools{margin:11px 0}.plot,.aside{padding:16px}.company{grid-template-columns:68px 1fr 27px;padding:10px 6px;gap:7px}.company b{font-size:13px}.company b i{padding-right:6px;font-size:11px}.scale{margin-left:80px;margin-right:39px}.legend{gap:10px;font-size:11.5px}.ranking{margin-bottom:4px}.fig{font-size:11px}.caption{font-size:12px}.pill{font-size:11px}.aside h2{font-size:21px}.scope{gap:16px}.bottom{padding:20px 0}.switch button{padding:6px 12px}.choice{padding:10px}.metric{padding:9px 0}footer.wrap{gap:5px}.scope>div{gap:4px}}
+@media(max-width:360px){.tabs{gap:12px}.tabs button{font-size:13px}.scope{flex-wrap:wrap;gap:10px}.scope strong{font-size:20px}.brand b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32V6M4 32H36" stroke="#8bd2bc" fill="none" stroke-width="2.5"/><path d="M6 26 16 14 25 19 36 5" stroke="#fff" stroke-width="3" fill="none"/><circle cx="25" cy="19" r="3.8" fill="#f4ae64"/></svg><b>产业与投资研究</b><small>RESEARCH PORTFOLIO</small></div>
+  <div class="actions"><span>个人项目 · 离线演示</span><a href="report/research-brief.pdf" target="_blank" rel="noopener">两页研究简报 <b aria-hidden="true">↗</b></a></div>
+</div>
+</header>
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="切换研究案例">
+    <button id="t1" type="button" role="tab" aria-selected="true" aria-controls="supply"><small>01</small>半导体产业链</button>
+    <button id="t2" type="button" role="tab" aria-selected="false" aria-controls="replay" tabindex="-1"><small>02</small>行业历史回放</button>
+  </nav>
+  <noscript>交互案例需要启用 JavaScript。你也可以打开右上方的两页研究简报。</noscript>
+  <section id="supply" role="tabpanel" aria-labelledby="t1">
+    <div class="intro">
+      <div><div class="kicker">01 / INDUSTRY ALPHA</div>
+        <h1>换个角度，哪家设备商值得先研究？</h1>
+        <p>研究高带宽内存（HBM）产业链时，我把“谁在全球竞争中领先”和“进口受限时，谁能通过客户验证并接替供货”分开考察。以下四家设备商均为虚构。</p></div>
+      <div class="scope" aria-label="原项目存储及 HBM 专题范围"><div><strong>7 <sub>个</sub></strong><small>产业环节</small></div><div><strong>30 <sub>家</sub></strong><small>研究样本</small></div></div>
+    </div>
+    <div class="box">
+      <div class="plot">
+        <div class="row"><div class="fig">FIG. 01 &nbsp; / &nbsp; 同行比较</div><span class="pill">虚构样本 · 10 分制</span></div>
+        <div class="tools"><h2>按哪个维度排序？</h2>
+          <div class="switch" role="group" aria-label="研究维度">
+            <button type="button" id="global" aria-pressed="false">全球竞争力</button>
+            <button type="button" id="local" aria-pressed="true">国产替代能力</button>
+          </div>
+        </div>
+        <div class="legend"><span><i></i><span id="primary"></span></span><span><i class="other"></i><span id="secondary"></span></span></div>
+        <div class="ranking" id="bars" role="group" aria-label="选择要查看的企业"></div>
+        <div class="scale" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div>
+        <p class="caption">点选企业后切换维度，可以跟踪同一家的名次变化。分数均为模拟设定。</p>
+      </div>
+      <aside class="aside" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow" id="companyTag"></div><h2 id="companyName"></h2>
+        <p id="companyText"></p>
+        <div class="metric"><div><span>净利润 · 模拟单位</span><strong id="profit"></strong></div><div><span>经营现金流净额</span><strong id="cash"></strong></div></div>
+        <div class="focus"><h3 id="checkTitle"></h3><p id="question"></p></div>
+      </aside>
+    </div>
+    <div class="bottom">
+      <article><h3>我如何使用 AI</h3><p>我先确定比较标准，再让 GPT 和 Claude 在反方复核时各自阅读同一份材料，分别找出原判断可能不成立的原因。遇到分歧，我会把问题具体到客户认证、量产和回款，分别找依据。</p></article>
+      <article><h3>从技术能力追问到现金流</h3><p>另一份设备专题比较了 5 家公司，其中 3 家在样本季度盈利但经营现金流为负。这一现象提示我继续核对验收和回款周期，单季数据不足以认定盈利质量有问题。</p>
+      <button type="button" class="link" id="nextCase">下一步，回到当时重新选行业 <span aria-hidden="true">→</span></button></article>
+    </div>
+  </section>
+  <section id="replay" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="intro">
+      <div><div class="kicker">02 / SECTOR REPLAY</div>
+        <h1>回到当时，你会先看哪个行业？</h1>
+        <p>第一版预先选定了半导体。我想知道，如果在同一个交易日比较多个行业，哪些会进入研究名单？我把行业筛选放在产业链分析之前，再用后续走势检验当时的判断。</p></div>
+      <div class="scope" aria-label="原项目两套分类独立展示，不能加总"><div><strong>31 <sub>个</sub></strong><small>申万一级行业</small></div><div><strong>11 <sub>个</sub></strong><small>中证一级行业</small></div></div>
+    </div>
+    <div class="box">
+      <div class="plot">
+        <div class="row"><div class="fig">FIG. 02 &nbsp; / &nbsp; 行业回放</div><span class="pill">模拟点位 · 起点 100</span></div>
+        <div class="tools"><h2 id="chartName">截至观察日 D</h2><div class="legend"><span><i></i>行业甲</span><span><i class="gold"></i>行业乙</span><span><i class="grey"></i>模拟基准</span></div></div>
+        <svg id="timeline" role="img" xmlns="http://www.w3.org/2000/svg" aria-labelledby="chartName"></svg>
+        <p class="caption" id="chartNote"></p>
+      </div>
+      <aside class="aside">
+        <div class="eyebrow" id="step"></div>
+        <h2 id="challenge"></h2>
+        <p id="guide"></p>
+        <div class="choices" id="choices" role="group" aria-label="研究候选"></div>
+        <div id="result" role="status" aria-live="polite"></div>
+        <button class="cta" type="button" id="reveal" disabled>确认选择，查看后续走势</button>
+        <p class="tip">选择仅在本页生效，刷新后清空。所有点位均为虚构。</p>
+      </aside>
+    </div>
+    <div class="bottom">
+      <article><h3>一份财报，两个公开时间</h3><p>某公司的同一期财报在 D 前一日披露，D 后两日又发布更正。切换版本，看看当时能查到的货币资金。金额为模拟单位。</p>
+        <div id="datebar"><span id="dateLabel"></span><b id="amount" aria-live="polite"></b><button type="button" id="revision" class="textbutton">查看更正后 →</button></div>
+        <p id="dateNote"></p></article>
+      <article><h3>为什么保留当时的判断</h3><p>原项目对申万和中证两套行业分类分别回放，二者存在重叠。公司研究以煤炭行业为样本，程序核对了 286 份年报原件和首次披露记录，用于检查材料在当时是否可得。这些核对只验证数据来源，预测能力仍待检验。</p>
+        <button type="button" class="link" id="prevCase">← 返回产业链案例</button></article>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>原项目仅展示汇总与研究方法。模拟结果不代表历史收益，不构成投资建议。</span><span>离线运行 · 无需账号或密钥</span></footer>
+<script id="sample" type="application/json">
+{
+  "suppliers": [
+    {
+      "name": "设备甲",
+      "global_score": 9.2,
+      "local_score": 5.1,
+      "profit": 18,
+      "cash_flow": 15,
+      "evidence": "产品已在多地量产，国内客户仍可选择其他供应商。",
+      "question": "核对客户复购记录和替换成本。技术优势是否带来了持续的议价能力？",
+      "gap": false
+    },
+    {
+      "name": "设备乙",
+      "global_score": 6.3,
+      "local_score": 8.9,
+      "profit": 12,
+      "cash_flow": -4,
+      "evidence": "全球业务规模较小，但已通过本地关键工序验证，可选供应商较少。",
+      "question": "核对设备验收进度、应收账款和存货。客户认证能否转成持续回款？",
+      "gap": true
+    },
+    {
+      "name": "设备丙",
+      "global_score": 7.7,
+      "local_score": 7.2,
+      "profit": 10,
+      "cash_flow": 8,
+      "evidence": "核心机型在多个客户处运行，本地也有可用的替代方案。",
+      "question": "比较不同客户的设备利用率，确认业绩是否依赖个别生产线。",
+      "gap": false
+    },
+    {
+      "name": "设备丁",
+      "global_score": 4.8,
+      "local_score": 6.4,
+      "profit": -2,
+      "cash_flow": 1,
+      "evidence": "样机进入试用，量产验证尚未完成。本地供应商数量有限。",
+      "question": "核对试用转量产的时间及良率。供应商少能否转化为实际订单？",
+      "gap": false
+    }
+  ],
+  "order": {
+    "global_score": [
+      "设备甲",
+      "设备丙",
+      "设备乙",
+      "设备丁"
+    ],
+    "local_score": [
+      "设备乙",
+      "设备丙",
+      "设备丁",
+      "设备甲"
+    ]
+  },
+  "cut": 4,
+  "index": [
+    100,
+    100.8,
+    101.6,
+    101.3,
+    103,
+    104,
+    104.6,
+    105.3,
+    106.09
+  ],
+  "sectors": {
+    "行业甲": [
+      100,
+      103,
+      102,
+      106,
+      110,
+      109,
+      107,
+      108,
+      104.5
+    ],
+    "行业乙": [
+      100,
+      100,
+      102,
+      101,
+      105,
+      107,
+      110,
+      111,
+      115.5
+    ],
+    "行业丙": [
+      null,
+      99,
+      102,
+      103,
+      104,
+      107,
+      106,
+      108,
+      110
+    ]
+  },
+  "replay": {
+    "ranking": [
+      {
+        "name": "行业甲",
+        "spread": 7.0
+      },
+      {
+        "name": "行业乙",
+        "spread": 2.0
+      },
+      {
+        "name": "行业丙",
+        "spread": null
+      }
+    ],
+    "after": {
+      "行业甲": -5.0,
+      "行业乙": 10.0,
+      "行业丙": null
+    },
+    "baseline_after": 3.0
+  },
+  "disclosure": {
+    "then": 80,
+    "later": 55
+  }
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const sample = JSON.parse($("sample").textContent);
+const txt = (id, s) => $(id).textContent = s;
+const fmt = n => n == null ? "缺数据" : (n > 0 ? "+" : "") + n;
+const pct = n => n == null ? "缺数据" : fmt(n) + "%";
+const tabs = [$("t1"),$("t2")];
+function selectTab(i, moveFocus) {
+  tabs.forEach((t,n)=>{
+    t.setAttribute("aria-selected",String(n===i));
+    t.tabIndex=n===i?0:-1;
+    $(t.getAttribute("aria-controls")).hidden=n!==i;
+  });
+  if (i===1) drawLine();
+  if (moveFocus) tabs[i].focus();
+}
+tabs.forEach((t,n)=>{
+  t.onclick=()=>selectTab(n,false);
+  t.onkeydown=e=>{
+    if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;
+    e.preventDefault();
+    selectTab(e.key==="Home"?0:e.key==="End"?1:1-n,true);
+  };
+});
+$("nextCase").onclick=()=>{selectTab(1,true);window.scrollTo(0,0)};
+$("prevCase").onclick=()=>{selectTab(0,true);window.scrollTo(0,0)};
+
+function inspect(c,n){
+  for (let item of $("bars").children) item.setAttribute("aria-pressed",String(item.dataset.company===c.name));
+  txt("companyTag","企业核查  /  当前排序 "+(n+1)+" / 4");
+  txt("companyName",c.name);
+  txt("companyText",c.evidence);
+  txt("profit",fmt(c.profit));
+  txt("cash",fmt(c.cash_flow));
+  $("cash").className=c.cash_flow<0?"warn":"";
+  $("profit").className=c.profit<0?"warn":"";
+  txt("checkTitle",c.gap?"盈利了，现金为何仍在流出？":"下一项要查什么？");
+  txt("question",c.question);
+}
+let pinned="";
+function companies(global){
+  const key=global?"global_score":"local_score",alt=global?"local_score":"global_score";
+  const label=global?"全球竞争力":"国产替代能力",other=global?"国产替代能力":"全球竞争力";
+  $("global").setAttribute("aria-pressed",String(global));
+  $("local").setAttribute("aria-pressed",String(!global));
+  txt("primary",label); txt("secondary",other);
+  const group=$("bars");group.replaceChildren();
+  sample.order[key].forEach((name,n)=>{
+    const c=sample.suppliers.find(v=>v.name===name);
+    const btn=document.createElement("button");
+    btn.className="company";btn.type="button";btn.dataset.company=name;
+    btn.setAttribute("aria-label",name+"，"+label+" "+c[key]+"，"+other+" "+c[alt]);
+    btn.setAttribute("aria-pressed","false");
+    const title=document.createElement("b");
+    const number=document.createElement("i");number.textContent="0"+(n+1);
+    title.append(number,name);
+    const track=document.createElement("span");track.className="track";
+    track.style.setProperty("--measure",c[key]*10+"%");
+    track.style.setProperty("--mark",c[alt]*10+"%");
+    track.append(document.createElement("em"),document.createElement("i"));
+    const value=document.createElement("strong");value.textContent=c[key].toFixed(1);
+    btn.append(title,track,value);
+    btn.onclick=()=>{pinned=c.name;inspect(c,n)};group.append(btn);
+  });
+  const selected = pinned || sample.order[key][0];
+  inspect(sample.suppliers.find(c=>c.name===selected),sample.order[key].indexOf(selected));
+}
+$("global").onclick=()=>companies(true);
+$("local").onclick=()=>companies(false);
+companies(false);
+
+let shown=false, pick="", revised=false;
+const rows=sample.replay.ranking;
+function drawLine(){
+  if($("replay").hidden)return;
+  const svg=$("timeline"), mobile=svg.getBoundingClientRect().width<450;
+  const w=mobile?349:622, h=mobile?237:244, left=mobile?30:38,top=24,bottom=h-28, right=w-17;
+  const stop=shown?sample.index.length:sample.cut+1;
+  const visible=[sample.index,...rows.filter(r=>r.spread!==null).map(r=>sample.sectors[r.name])].flatMap(s=>s.slice(0,stop)).filter(Number.isFinite);
+  const lo=Math.min(98,Math.floor(Math.min(...visible)-1));
+  const hi=Math.max(118,Math.ceil(Math.max(...visible)+1));
+  const x=i=>left+i*(right-left)/(sample.index.length-1), y=v=>bottom-(v-lo)*(bottom-top)/(hi-lo);
+  const div=x(sample.cut);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  svg.replaceChildren();
+  function shape(type,attrs,content){
+    const el=document.createElementNS("http://www.w3.org/2000/svg",type);
+    for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+    if(content!=null)el.textContent=content;
+    svg.append(el);return el;
+  }
+  function label(a,b,t,col="#566d6c",pos="middle"){
+    shape("text",{x:a,y:b,fill:col,"text-anchor":pos,"font-size":mobile?12:13},t);
+  }
+  const summary=rows.filter(r=>r.spread!==null).map(r=>r.name+"相对基准 "+fmt(r.spread)+" 个百分点"+(shown?"，后续涨跌幅 "+pct(sample.replay.after[r.name]):"")).join("。");
+  shape("desc",{},summary+"。"+(shown?"已揭晓后续四期。":"后续走势未揭晓。"));
+  shape("rect",{x:div,y:top,width:right-div,height:bottom-top,fill:shown?"#f0f7f4":"#f2f4f2",rx:3});
+  const tick=Math.max(1,Math.ceil((hi-lo)/5));
+  for(let v=Math.ceil(lo/tick)*tick;v<hi;v+=tick){
+    shape("line",{x1:left,x2:right,y1:y(v),y2:y(v),stroke:"#dce5df","stroke-dasharray":"3 3"});
+    label(left-7,y(v)+4,v,"#596e6b","end");
+  }
+  for(let i=0;i<sample.index.length;i+=2){
+    let d=i-sample.cut;
+    label(x(i),h-6,d===0?"D":"D"+fmt(d),d===0?"#086b5a":"#5b706e");
+  }
+  shape("line",{x1:div,x2:div,y1:top,y2:bottom,stroke:"#557b70","stroke-dasharray":"4 4"});
+  label(div,15,"观察日 D","#07594d");
+  const sets=[[sample.index,"#657a80","6 4"],[sample.sectors["行业甲"],"#08796b",""],[sample.sectors["行业乙"],"#bc611f",""]];
+  for(const [series,color,dash] of sets){
+    const data=series.slice(0,stop);
+    if(data.some(v=>!Number.isFinite(v)))continue;
+    const points=data.map((n,i)=>x(i)+","+y(n)).join(" ");
+    shape("polyline",{points,stroke:color,fill:"none","stroke-linejoin":"round","stroke-linecap":"round","stroke-width":dash?2.1:3.1,"stroke-dasharray":dash||"none"});
+    for(const i of new Set([sample.cut,data.length-1])){
+      shape("circle",{cx:x(i),cy:y(data[i]),r:4.3,stroke:"#fff","stroke-width":1.6,fill:color});
+    }
+  }
+  if(!shown){
+    const center=(div+right)/2;
+    label(center,(top+bottom)/2,"后续走势已隐藏","#4f6e68");
+    label(center,(top+bottom)/2+22,"先选择研究对象","#58766f");
+  }
+}
+function replay(){
+  txt("chartName",shown?"观察日与后续四期":"截至观察日 D");
+  txt("step",shown?"02 / 02   复盘":"01 / 02   当时的判断");
+  txt("challenge",shown?"保留原排序，看后续表现":"先选一个行业");
+  txt("guide",shown?"下列数字为 D 到 D+4 的模拟涨跌幅。基准同期为 "+pct(sample.replay.baseline_after)+"。":"从 D-4 到 D，比较各行业涨幅与基准涨幅之差。");
+  txt("chartNote",shown?"图中灰色虚线为模拟基准。观察日左侧的数据没有因后续表现而调整。":"行业丙缺少起点数据，不画线、不参与排序。D 为观察日，横轴每两期标注一次。");
+  $("choices").replaceChildren();
+  rows.forEach(row=>{
+    const btn=document.createElement("button");
+    const missing=row.spread===null;
+    btn.type="button";btn.className="choice";
+    btn.setAttribute("aria-pressed",String(row.name===pick));
+    btn.disabled=missing||shown;
+    const name=document.createElement("b");name.textContent=row.name+(pick===row.name?"  ✓":"");
+    const info=document.createElement(missing?"span":"strong");
+    info.textContent=missing?"起点缺失":shown?pct(sample.replay.after[row.name]):fmt(row.spread)+" 个百分点";
+    btn.append(name,info);
+    btn.onclick=()=>{
+      pick=row.name;replay();
+      $("choices").querySelector('[aria-pressed="true"]').focus();
+    };
+    $("choices").append(btn);
+  });
+  $("reveal").disabled=!shown&&!pick;
+  txt("reveal",shown?"清除选择，重新回放":"确认选择，查看后续走势");
+  const chosen=rows.find(r=>r.name===pick);
+  const change=sample.replay.after[pick];
+  const detail=change==null?"后续数据不完整。":"后续四期涨跌幅为 "+pct(change)+"。";
+  txt("result",shown?pick+"在观察日相对基准为 "+fmt(chosen.spread)+" 个百分点，"+detail+"一次模拟回放无法证明预测有效。":pick?"已选"+pick+"，仍可调整。":"");
+  $("result").hidden=!pick;
+  drawLine();
+}
+$("reveal").onclick=()=>{
+  if(shown){pick="";shown=false}else if(pick){shown=true}
+  replay();
+  if(!shown)$("choices").firstChild.focus();
+};
+function revision(){
+  txt("dateLabel",revised?"D+2 · 更正值":"D · 当时可见值");
+  txt("amount",revised?sample.disclosure.later:sample.disclosure.then);
+  $("amount").classList.toggle("late",revised);
+  txt("revision",revised?"← 回到观察日":"查看更正后 →");
+  txt("dateNote",revised?"更正后可见 "+sample.disclosure.later+"。回到 D 当日，仍应使用当时公开的 "+sample.disclosure.then+"。":"观察日只能使用已披露的初版，不能把后来才知道的数字填回去。");
+}
+$("revision").onclick=()=>{revised=!revised;revision()};
+replay();revision();
+window.addEventListener("resize",drawLine);
+</script>
+</body>
+</html>

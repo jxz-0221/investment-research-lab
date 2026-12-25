@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="335" viewBox="0 0 1080 335" role="img" aria-labelledby="title summary">
+<title id="title">从设备商比较到行业历史回放</title>
+<desc id="summary">左图的虚构设备商按两种维度排序会更换优先级。右图先显示观察日前的模拟走势，后续留待揭晓。</desc>
+<rect width="1080" height="335" rx="18" fill="#10383c"/>
+<rect x="540" y="30" width="1" height="275" fill="#456164"/>
+<g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+<text x="32" y="40" fill="#75d7b4" font-size="14" font-weight="700" text-anchor="start" letter-spacing="1.4">01    /    INDUSTRY ALPHA</text>
+<text x="32" y="81" fill="#ffffff" font-size="26" font-weight="700" text-anchor="start" >全球领先，还是能接替供货？</text>
+<text x="573" y="40" fill="#75d7b4" font-size="14" font-weight="700" text-anchor="start" letter-spacing="1.4">02    /    SECTOR REPLAY</text>
+<text x="573" y="81" fill="#ffffff" font-size="26" font-weight="700" text-anchor="start" >回到当时，先研究哪个行业？</text>
+<rect x="35" y="108" width="14" height="11" rx="2" fill="#75d7b4"/>
+<text x="60" y="120" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >国产替代能力</text>
+<circle cx="193" cy="114" r="6" fill="#f5b570"/>
+<text x="209" y="120" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >全球竞争力</text>
+<text x="33" y="158" fill="#ffffff" font-size="16" font-weight="400" text-anchor="start" >设备乙</text>
+<rect x="106" y="146" width="335" height="12" rx="2" fill="#31565a"/>
+<rect x="106" y="146" width="298.15000000000003" height="12" rx="2" fill="#75d7b4"/>
+<circle cx="317.04999999999995" cy="152" r="9" fill="#12393d"/>
+<circle cx="317.04999999999995" cy="152" r="6" fill="#f5b570"/>
+<text x="490" y="158" fill="#e6fffa" font-size="18" font-weight="600" text-anchor="end" >8.9</text>
+<text x="33" y="191" fill="#ffffff" font-size="16" font-weight="400" text-anchor="start" >设备丙</text>
+<rect x="106" y="179" width="335" height="12" rx="2" fill="#31565a"/>
+<rect x="106" y="179" width="241.20000000000002" height="12" rx="2" fill="#75d7b4"/>
+<circle cx="363.95" cy="185" r="9" fill="#12393d"/>
+<circle cx="363.95" cy="185" r="6" fill="#f5b570"/>
+<text x="490" y="191" fill="#e6fffa" font-size="18" font-weight="600" text-anchor="end" >7.2</text>
+<text x="33" y="224" fill="#ffffff" font-size="16" font-weight="400" text-anchor="start" >设备丁</text>
+<rect x="106" y="212" width="335" height="12" rx="2" fill="#31565a"/>
+<rect x="106" y="212" width="214.4" height="12" rx="2" fill="#75d7b4"/>
+<circle cx="266.79999999999995" cy="218" r="9" fill="#12393d"/>
+<circle cx="266.79999999999995" cy="218" r="6" fill="#f5b570"/>
+<text x="490" y="224" fill="#e6fffa" font-size="18" font-weight="600" text-anchor="end" >6.4</text>
+<text x="33" y="257" fill="#ffffff" font-size="16" font-weight="400" text-anchor="start" >设备甲</text>
+<rect x="106" y="245" width="335" height="12" rx="2" fill="#31565a"/>
+<rect x="106" y="245" width="170.85" height="12" rx="2" fill="#75d7b4"/>
+<circle cx="414.2" cy="251" r="9" fill="#12393d"/>
+<circle cx="414.2" cy="251" r="6" fill="#f5b570"/>
+<text x="490" y="257" fill="#e6fffa" font-size="18" font-weight="600" text-anchor="end" >5.1</text>
+<text x="33" y="306" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >四家虚构设备商   /   两个维度均为 10 分制</text>
+<rect x="574" y="108" width="14" height="11" rx="2" fill="#75d7b4"/>
+<text x="598" y="120" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >行业甲</text>
+<rect x="681" y="108" width="14" height="11" rx="2" fill="#f5b570"/>
+<text x="705" y="120" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >行业乙</text>
+<line x1="575" x2="1034" y1="151" y2="151" stroke="#416367" stroke-width="1"/>
+<line x1="575" x2="1034" y1="185" y2="185" stroke="#416367" stroke-width="1"/>
+<line x1="575" x2="1034" y1="219" y2="219" stroke="#416367" stroke-width="1"/>
+<line x1="575" x2="1034" y1="253" y2="253" stroke="#416367" stroke-width="1"/>
+<rect x="840" y="139" width="196" height="125" rx="5" fill="#20474b"/>
+<line x1="840" x2="840" y1="140" y2="264" stroke="#98bbb3" stroke-width="1.5"/>
+<polyline points="576,253 642,223 708,233 774,193 840,153" stroke="#75d7b4" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="840" cy="153" r="5" fill="#75d7b4"/>
+<polyline points="576,253 642,253 708,233 774,243 840,203" stroke="#f5b570" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="840" cy="203" r="5" fill="#f5b570"/>
+<text x="939" y="209" fill="#bdd7d3" font-size="16" font-weight="500" text-anchor="middle" >后续走势待揭晓</text>
+<text x="575" y="306" fill="#bdd7d3" font-size="15" font-weight="400" text-anchor="start" >模拟点位</text>
+<text x="840" y="306" fill="#ffffff" font-size="15" font-weight="600" text-anchor="middle" >观察日 D</text>
+</g></svg>
